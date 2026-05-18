@@ -229,7 +229,7 @@ export default function ProductsPage() {
                     <div style={{ display: "grid", gridTemplateColumns: "1fr auto", alignItems: "flex-end", gap: "32px" }}>
                         <div>
                             <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "11px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "16px" }}>
-                                Natural Products
+                                Health Products
                             </p>
                             <h1
                                 style={{

@@ -17,7 +17,7 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Gidongo — Natural Wellness",
+  title: "Eden Foods & Health Products",
   description:
     "Pure, naturally processed agricultural products sourced from the Elgon highlands of Uganda. Zero additives. Maximum nutrition.",
 };
@@ -57,16 +57,17 @@ export default function RootLayout({
 
           /* Nav link hover */
           .nav-link {
-            color: var(--muted);
+            color: var(--green-deep);
             text-decoration: none;
             font-size: 12px;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            font-weight: 400;
+            font-weight: 500;
             transition: color 0.2s;
             font-family: var(--font-dm-sans), sans-serif;
           }
-          .nav-link:hover { color: var(--cream); }
+          .nav-link:hover { color: var(--gold); }
+
 
           /* Nav scroll effect */
           .site-nav {
@@ -81,13 +82,14 @@ export default function RootLayout({
             justify-content: space-between;
             transition: background 0.4s, padding 0.4s, border-color 0.4s;
             border-bottom: 1px solid transparent;
+            background: rgba(240, 235, 224, 0.9);
+            backdrop-filter: blur(12px);
           }
           .site-nav.scrolled {
-            background: rgba(14, 26, 15, 0.97);
+            background: rgba(240, 235, 224, 0.97);
             padding-top: 14px;
             padding-bottom: 14px;
-            border-color: rgba(240, 235, 224, 0.06);
-            backdrop-filter: blur(12px);
+            border-color: rgba(14, 26, 15, 0.06);
           }
 
           /* WhatsApp pulse */
@@ -133,7 +135,7 @@ export default function RootLayout({
         `}</style>
 
         {/* ── NAVIGATION ── */}
-        <nav className="site-nav" id="site-nav">
+        <nav className="site-nav" id="site-nav" suppressHydrationWarning>
           {/* Brand */}
           <a
             href="/"
@@ -149,10 +151,11 @@ export default function RootLayout({
               flexShrink: 0,
             }}
           >
-            <Image src="/logo.png" alt="Gidongo Logo" width={32} height={32} />
-            <span>
-              Gidongo<span style={{ color: "var(--gold)" }}>.</span>
-            </span>
+            <div style={{ width: "80px", height: "80px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Image src="/logo.png" alt="Eden Foods & Health Products Logo" width={80} height={80} style={{ objectFit: "contain" }} />
+            </div>
+            <span style={{ color: "var(--gold)" }}>
+              Eden Foods </span><span style={{ color: "var(--green-deep)" }}> & Health Products</span>
           </a>
 
           {/* Desktop links */}
@@ -238,8 +241,8 @@ export default function RootLayout({
         {/* ── FOOTER ── */}
         <footer
           style={{
-            background: "var(--green-mid)",
-            borderTop: "1px solid rgba(240,235,224,0.06)",
+            background: "var(--cream)",
+            borderTop: "1px solid rgba(14,26,15,0.06)",
             padding: "56px 32px",
           }}
         >
@@ -263,13 +266,14 @@ export default function RootLayout({
                   fontFamily: "var(--font-dm-serif), Georgia, serif",
                   fontSize: "20px",
                   letterSpacing: "0.04em",
-                  color: "var(--cream)",
+                  color: "var(--green-deep)",
                 }}
               >
-                <Image src="/logo.png" alt="Gidongo Logo" width={24} height={24} />
-                <span>
-                  Gidongo<span style={{ color: "var(--gold)" }}>.</span>
-                </span>
+                <div style={{ width: "80px", height: "80px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Image src="/logo.png" alt="Eden Foods & Health Products Logo" width={80} height={80} style={{ objectFit: "contain" }} />
+                </div>
+                <span style={{ color: "var(--gold)" }}>
+                  Eden Foods </span><span style={{ color: "var(--green-deep)" }}> & Health Products</span>
               </div>
               <p
                 style={{
@@ -323,7 +327,7 @@ export default function RootLayout({
                   fontWeight: 300,
                 }}
               >
-                © {new Date().getFullYear()} Gidongo Natural Wellness
+                © {new Date().getFullYear()} Eden Foodss & Health Products
               </p>
             </div>
           </div>

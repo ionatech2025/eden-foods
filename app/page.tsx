@@ -228,7 +228,7 @@ export default function Home() {
           {/* Stats bar */}
           <div style={{ marginTop: '80px', paddingTop: '40px', borderTop: '1px solid rgba(240,235,224,0.08)', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '32px' }}>
             {[
-              { num: '10+', label: 'Natural Products' },
+              { num: '10+', label: 'Health Products' },
               { num: 'Elgon', label: 'Highland Sourced' },
               { num: '0', label: 'Chemical Additives' },
             ].map((s, i) => (
@@ -406,23 +406,29 @@ export default function Home() {
             {/* Message form */}
             <div style={{ padding: '48px 40px', border: '1px solid rgba(240,235,224,0.08)', borderRadius: '2px', background: 'rgba(240,235,224,0.02)' }}>
               <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '24px', marginBottom: '36px', fontStyle: 'italic' }}>Send a Message</p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+              <form action="https://api.web3forms.com/submit" method="POST" style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+                {/* Web3Forms Access Key */}
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+
+                {/* Optional: Custom redirect after submission */}
+                {/* <input type="hidden" name="redirect" value="https://yourwebsite.com/thanks" /> */}
+
                 <div>
                   <label className="sans" style={{ display: 'block', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '4px' }}>Full Name</label>
-                  <input type="text" placeholder="Your name" className="contact-field" />
+                  <input type="text" name="name" placeholder="Your name" className="contact-field" required />
                 </div>
                 <div>
-                  <label className="sans" style={{ display: 'block', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '4px' }}>Phone / Email</label>
-                  <input type="text" placeholder="How to reach you" className="contact-field" />
+                  <label className="sans" style={{ display: 'block', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '4px' }}>Email</label>
+                  <input type="email" name="email" placeholder="How to reach you" className="contact-field" required />
                 </div>
                 <div>
                   <label className="sans" style={{ display: 'block', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '4px' }}>Message</label>
-                  <textarea placeholder="Your enquiry or order details..." className="contact-field" rows={4} style={{ resize: 'none' }} />
+                  <textarea name="message" placeholder="Your enquiry or order details..." className="contact-field" rows={4} style={{ resize: 'none' }} required />
                 </div>
-                <button className="btn-primary" style={{ width: '100%', marginTop: '8px', cursor: 'pointer', border: 'none' }}>
+                <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '8px', cursor: 'pointer', border: 'none' }}>
                   Send Message
                 </button>
-              </div>
+              </form>
             </div>
           </div>
         </div>
