@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eden Food & Natural Products
 
-## Getting Started
+Premium, naturally processed agricultural products sourced from the Elgon highlands of Uganda. Zero additives. Maximum nutrition.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **Runtime**: [Bun](https://bun.sh/)
+- **Styling**: Vanilla CSS (with a dark green and cream theme)
+- **Forms**: [Web3Forms](https://web3forms.com/) for contact form submissions.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To get started with the project locally, follow these steps:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prerequisites
 
-## Learn More
+Make sure you have [Bun](https://bun.sh/) installed on your machine.
 
-To learn more about Next.js, take a look at the following resources:
+### Installation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/ionatech2025/eden-foods.git
+   cd eden-foods
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Install dependencies**:
+   ```bash
+   bun install
+   ```
 
-## Deploy on Vercel
+3. **Run the development server**:
+   ```bash
+   bun dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🤝 Guide for Collaborators
+
+Welcome! We are excited to have you collaborate on this project. To maintain a clean and consistent codebase, please follow these guidelines:
+
+### 🌿 Branching & Pull Requests
+
+- **Main Branch**: The `main` branch should always contain stable, production-ready code.
+- **Feature Branches**: Create a new branch for every feature or bug fix:
+  ```bash
+  git checkout -b feature/your-feature-name
+  ```
+- **Pull Requests**: Submit a Pull Request to `main` when your feature is complete. Ensure it is reviewed before merging.
+
+### 🎨 Design & Styling
+
+- We use **Vanilla CSS** with a custom color palette defined in `app/layout.tsx` (Cream, Green Deep, Gold, etc.).
+- Always use CSS variables where applicable (e.g., `color: var(--green-deep)`) to maintain theme consistency.
+- Maintain document integrity: Preserve existing comments and structure unless specifically asked to change them.
+
+### 🖼️ Assets & Images
+
+- **Logo**: The site logo is located at `public/logo.png`. If you update it, ensure it is cropped tightly to remove extra whitespace and optimized for size (the current file is ~2.2MB).
+- **Product Images**: All product images are stored in the `public/` directory. Name them descriptively (e.g., `moringa_powder.png`).
+
+### 📧 Contact Form (Web3Forms)
+
+- The contact form on the home page uses **Web3Forms**.
+- To test or use it, make sure to replace the placeholder `YOUR_ACCESS_KEY_HERE` in `app/page.tsx` with your actual Web3Forms access key.
+
+---
+*Built with ❤️ for Eden Food & Natural Products.*
