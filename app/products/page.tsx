@@ -1,109 +1,401 @@
 import Image from "next/image";
 
+const products = [
+    {
+        name: "Activated Charcoal Powder",
+        weight: "400g",
+        price: "10,000",
+        category: "Detox & Digestive",
+        tag: "Bestseller",
+        description:
+            "100% natural activated charcoal powder from coconut shell. Traditionally used for occasional bloating and digestive discomfort.",
+        image:
+            "https://images.openai.com/static-rsc-4/ZhkEzS6wgkblhmfa6RQwNaWsANN_EsD0zREtmcAjMg9r2ImGKAwui8C7Fu-JZ4fru_84aWaZZZ9jS6Csc0wDaku9hs6b21F0R1DCT35nUt1rQS9x8N03XZQJgs7mYfxr5Iof6HEQkVNM3IdXk9Wgwjshj57sq_KQLG8yAwbv2jod7If8m7SqO41dg9cxIhBP?purpose=fullsize",
+    },
+    {
+        name: "Moringa Powder",
+        weight: "250g",
+        price: "10,000",
+        category: "Detox & Digestive",
+        tag: null,
+        description:
+            "Pure moringa powder packed with nutrients and antioxidants. Great for boosting immunity and energy.",
+        image:
+            "https://images.openai.com/static-rsc-4/El376L_Fbnx9_q9xJMsffYBH-otzLtsYR81VdNR9E7F4MHu-_m-XZLm9cA082QyVTxRrbiUbtzRfd99TYdvkj7m-FwhYc3Nb0wBMfEWyeFPYVDyctVP-cYJxitlT6p6hNc5xwz8ObsigfxUSRo9RLzpbjie_TbsqVglJmp_hDXWXw_2LDbMQNpzDQCc6Bu2o?purpose=fullsize",
+    },
+    {
+        name: "Turmeric Powder",
+        weight: "250g",
+        price: "5,000",
+        category: "Herbal Wellness",
+        tag: null,
+        description:
+            "High-quality turmeric powder with active curcumin. Known for its anti-inflammatory properties.",
+        image:
+            "https://images.openai.com/static-rsc-4/DIrz9wfl3MZztLncPiatbxM4DPz_K2KYjg2Zbh0qVvIKsEtC1eJ8CUCmTgTjAChM4jtPGdb9WSg2vu7l1CyCCj8exq8aUZ6hdJ8LaODhNtCexlxiaKu7o8s8i7lLSoCLDSQoKuEBeeenc9Bsl6AZ5Pbfsbrcf2Te7HPycu4FxV69x6xStV5bBg4311cZm1my?purpose=fullsize",
+    },
+    {
+        name: "Ginger Powder",
+        weight: "250g",
+        price: "5,000",
+        category: "Herbal Wellness",
+        tag: null,
+        description:
+            "Spicy and aromatic ginger powder. Perfect for tea, cooking, and digestive support.",
+        image:
+            "https://images.openai.com/static-rsc-4/pOldHgFxAqaVxF_YsCCWS2aZTGdhA2FAXrK7fcwW3aPEH67jPjfQ_laYg8H7Mt2mwyP7_K6A4THYq_vgF7Fu9acVNK4FC9yvjjS_hy51ulyQQf-ELx544DPrYW5iUsU7ioAB_V14uL7fXmYgKkL0-CUZRB1an6jDKOnJxJZIgbJ_kRVRiF-R9T4ZZ2qHY_Ka?purpose=fullsize",
+    },
+    {
+        name: "Sunflower Oil",
+        weight: "1L",
+        price: "10,000",
+        category: "Oils & Butters",
+        tag: null,
+        description:
+            "Cold-pressed sunflower oil, pure and unrefined. Ideal for healthy cooking.",
+        image:
+            "https://images.openai.com/static-rsc-4/YTcZOif9TiydQ6SU_njnFUVtDgXdKFlqMjVTWTqHWw2EJNlfoYS54VlgwKBKW5dQ4YYoFxHXRJlPFqOpyKuBv-KT6y_LWOvb_tWRH5VtcyIhOzzbLClIlUsmW8RoD8-YdHWrgDRdk_gi4yCPPZq1AoE98Ced_iy0H71fK8XUu3fGnCWEAMrTfA0Ofg06Gyh2?purpose=fullsize",
+    },
+    {
+        name: "Castor Oil",
+        weight: "1L",
+        price: "40,000",
+        category: "Oils & Butters",
+        tag: "Premium",
+        description:
+            "Pure castor oil for hair and skin care. Rich in fatty acids and nutrients.",
+        image:
+            "https://images.openai.com/static-rsc-4/2O4dhInf71R_733RAibSXB-HFxx-uePtnqRq3gddZUbJlFnzJU3GdkyNqkzCQ313Pffkn39XuFuN9xUXtEt4X1y3T2Um7maiKhxdSiwsFHcBVgnAoGGvHJs4LQcz6KGJZloFf0n8xsmn_e1l7O1CRdpZPFieksDUJFonm8w-kbHSDCOWLWITXGBW-vSsBVBl?purpose=fullsize",
+    },
+];
+
+const categories = ["All", "Detox & Digestive", "Herbal Wellness", "Oils & Butters"];
+
+const WAIcon = () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+);
+
 export default function ProductsPage() {
-  const products = [
-    {
-      name: "Activated Charcoal Powder",
-      weight: "400g",
-      price: "10,000",
-      category: "Detox & Digestive Health",
-      description: "100% natural activated charcoal powder from coconut shell. Traditionally used for occasional bloating and digestive discomfort.",
-      image: "https://images.openai.com/static-rsc-4/ZhkEzS6wgkblhmfa6RQwNaWsANN_EsD0zREtmcAjMg9r2ImGKAwui8C7Fu-JZ4fru_84aWaZZZ9jS6Csc0wDaku9hs6b21F0R1DCT35nUt1rQS9x8N03XZQJgs7mYfxr5Iof6HEQkVNM3IdXk9Wgwjshj57sq_KQLG8yAwbv2jod7If8m7SqO41dg9cxIhBP?purpose=fullsize"
-    },
-    {
-      name: "Moringa Powder",
-      weight: "250g",
-      price: "10,000",
-      category: "Detox & Digestive Health",
-      description: "Pure moringa powder packed with nutrients and antioxidants. Great for boosting immunity and energy.",
-      image: "https://images.openai.com/static-rsc-4/El376L_Fbnx9_q9xJMsffYBH-otzLtsYR81VdNR9E7F4MHu-_m-XZLm9cA082QyVTxRrbiUbtzRfd99TYdvkj7m-FwhYc3Nb0wBMfEWyeFPYVDyctVP-cYJxitlT6p6hNc5xwz8ObsigfxUSRo9RLzpbjie_TbsqVglJmp_hDXWXw_2LDbMQNpzDQCc6Bu2o?purpose=fullsize"
-    },
-    {
-      name: "Turmeric Powder",
-      weight: "250g",
-      price: "5,000",
-      category: "Herbal Wellness",
-      description: "High-quality turmeric powder with active curcumin. Known for its anti-inflammatory properties.",
-      image: "https://images.openai.com/static-rsc-4/DIrz9wfl3MZztLncPiatbxM4DPz_K2KYjg2Zbh0qVvIKsEtC1eJ8CUCmTgTjAChM4jtPGdb9WSg2vu7l1CyCCj8exq8aUZ6hdJ8LaODhNtCexlxiaKu7o8s8i7lLSoCLDSQoKuEBeeenc9Bsl6AZ5Pbfsbrcf2Te7HPycu4FxV69x6xStV5bBg4311cZm1my?purpose=fullsize"
-    },
-    {
-      name: "Ginger Powder",
-      weight: "250g",
-      price: "5,000",
-      category: "Herbal Wellness",
-      description: "Spicy and aromatic ginger powder. Perfect for tea, cooking, and digestive support.",
-      image: "https://images.openai.com/static-rsc-4/pOldHgFxAqaVxF_YsCCWS2aZTGdhA2FAXrK7fcwW3aPEH67jPjfQ_laYg8H7Mt2mwyP7_K6A4THYq_vgF7Fu9acVNK4FC9yvjjS_hy51ulyQQf-ELx544DPrYW5iUsU7ioAB_V14uL7fXmYgKkL0-CUZRB1an6jDKOnJxJZIgbJ_kRVRiF-R9T4ZZ2qHY_Ka?purpose=fullsize"
-    },
-    {
-      name: "Sunflower Oil",
-      weight: "1L",
-      price: "10,000",
-      category: "Natural Oils & Butters",
-      description: "Cold-pressed sunflower oil, pure and unrefined. Ideal for healthy cooking.",
-      image: "https://images.openai.com/static-rsc-4/YTcZOif9TiydQ6SU_njnFUVtDgXdKFlqMjVTWTqHWw2EJNlfoYS54VlgwKBKW5dQ4YYoFxHXRJlPFqOpyKuBv-KT6y_LWOvb_tWRH5VtcyIhOzzbLClIlUsmW8RoD8-YdHWrgDRdk_gi4yCPPZq1AoE98Ced_iy0H71fK8XUu3fGnCWEAMrTfA0Ofg06Gyh2?purpose=fullsize"
-    },
-    {
-      name: "Castor Oil",
-      weight: "1L",
-      price: "40,000",
-      category: "Natural Oils & Butters",
-      description: "Pure castor oil for hair and skin care. Rich in fatty acids and nutrients.",
-      image: "https://images.openai.com/static-rsc-4/2O4dhInf71R_733RAibSXB-HFxx-uePtnqRq3gddZUbJlFnzJU3GdkyNqkzCQ313Pffkn39XuFuN9xUXtEt4X1y3T2Um7maiKhxdSiwsFHcBVgnAoGGvHJs4LQcz6KGJZloFf0n8xsmn_e1l7O1CRdpZPFieksDUJFonm8w-kbHSDCOWLWITXGBW-vSsBVBl?purpose=fullsize"
-    }
-  ];
+    return (
+        <div style={{ background: "var(--green-deep)", minHeight: "100vh" }}>
+            <style>{`
+        .product-card {
+          background: var(--green-mid);
+          border: 1px solid rgba(240,235,224,0.07);
+          border-radius: 2px;
+          overflow: hidden;
+          transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.3s, box-shadow 0.4s;
+          display: flex;
+          flex-direction: column;
+        }
+        .product-card:hover {
+          transform: translateY(-6px);
+          border-color: rgba(200,148,58,0.3);
+          box-shadow: 0 24px 48px rgba(0,0,0,0.5);
+        }
+        .product-card:hover .card-img {
+          transform: scale(1.06);
+        }
+        .card-img {
+          transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+        }
 
-  return (
-    <div className="py-12 bg-[#FDFBF7]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-sm font-semibold text-[#D4A373] tracking-widest uppercase">Catalog</span>
-          <h1 className="mt-2 text-3xl lg:text-4xl font-bold text-[#2C5E3B]">Our Products</h1>
-          <p className="mt-4 text-lg text-[#5C4D3C]">Discover our range of natural powders and oils, carefully prepared for your wellness.</p>
-        </div>
+        .order-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          width: 100%;
+          padding: 13px 20px;
+          background: transparent;
+          border: 1px solid rgba(200,148,58,0.4);
+          color: var(--gold);
+          font-family: var(--font-dm-sans), sans-serif;
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          text-decoration: none;
+          border-radius: 2px;
+          transition: background 0.25s, border-color 0.25s, color 0.25s;
+          cursor: pointer;
+        }
+        .order-btn:hover {
+          background: var(--gold);
+          border-color: var(--gold);
+          color: var(--green-deep);
+        }
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product, index) => (
-            <div key={index} className="bg-white rounded-2xl overflow-hidden border border-[#EADCC6] hover:shadow-xl transition group">
-              <div className="relative h-64 overflow-hidden">
-                <Image 
-                  src={product.image} 
-                  alt={product.name} 
-                  fill 
-                  className="object-cover group-hover:scale-105 transition duration-500"
-                />
-                <div className="absolute top-4 left-4 bg-[#2C5E3B] text-white text-xs px-3 py-1 rounded-full">
-                  {product.category}
+        .filter-btn {
+          font-family: var(--font-dm-sans), sans-serif;
+          font-size: 11px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          padding: 8px 20px;
+          border-radius: 2px;
+          border: 1px solid rgba(240,235,224,0.12);
+          background: transparent;
+          color: var(--muted);
+          cursor: pointer;
+          transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+          background: rgba(200,148,58,0.12);
+          border-color: rgba(200,148,58,0.4);
+          color: var(--gold-light);
+        }
+
+        .products-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+        @media (max-width: 1024px) {
+          .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+          .products-grid { grid-template-columns: 1fr; }
+        }
+
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(24px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up {
+          animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+        }
+      `}</style>
+
+            {/* ── PAGE HEADER ── */}
+            <div
+                style={{
+                    paddingTop: "140px",
+                    paddingBottom: "80px",
+                    paddingLeft: "32px",
+                    paddingRight: "32px",
+                    borderBottom: "1px solid rgba(240,235,224,0.06)",
+                    position: "relative",
+                    overflow: "hidden",
+                }}
+            >
+                {/* Decorative rings */}
+                <div style={{ position: "absolute", top: "-120px", right: "-120px", width: "500px", height: "500px", borderRadius: "50%", border: "1px solid rgba(200,148,58,0.08)", pointerEvents: "none" }} />
+                <div style={{ position: "absolute", top: "-60px", right: "-60px", width: "360px", height: "360px", borderRadius: "50%", border: "1px solid rgba(200,148,58,0.05)", pointerEvents: "none" }} />
+
+                <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+                    {/* Breadcrumb */}
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "32px" }}>
+                        <a href="/" style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "12px", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none", transition: "color 0.2s" }}>Home</a>
+                        <span style={{ color: "var(--gold)", opacity: 0.5, fontSize: "12px" }}>›</span>
+                        <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.1em", textTransform: "uppercase" }}>Catalog</span>
+                    </div>
+
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr auto", alignItems: "flex-end", gap: "32px" }}>
+                        <div>
+                            <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "11px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "16px" }}>
+                                Natural Products
+                            </p>
+                            <h1
+                                style={{
+                                    fontFamily: "var(--font-dm-serif), Georgia, serif",
+                                    fontSize: "clamp(36px, 5vw, 64px)",
+                                    fontWeight: 400,
+                                    lineHeight: 1.1,
+                                    color: "var(--cream)",
+                                }}
+                            >
+                                The Full<br />
+                                <em style={{ color: "var(--gold-light)" }}>Catalog.</em>
+                            </h1>
+                        </div>
+                        <div style={{ textAlign: "right", paddingBottom: "8px" }}>
+                            <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "13px", color: "var(--muted)", fontWeight: 300 }}>
+                                {products.length} products · Wandegeya Market
+                            </p>
+                            <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "13px", color: "var(--sand)", marginTop: "4px", fontWeight: 300 }}>
+                                Zero additives, pure from source
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Category filters */}
+                    <div style={{ display: "flex", gap: "10px", marginTop: "48px", flexWrap: "wrap" }}>
+                        {categories.map((cat) => (
+                            <button key={cat} className={`filter-btn${cat === "All" ? " active" : ""}`}>
+                                {cat}
+                            </button>
+                        ))}
+                    </div>
                 </div>
-              </div>
-              <div className="p-6">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className="text-xl font-bold text-[#2C5E3B]">{product.name}</h3>
-                    <p className="text-sm text-[#D4A373] font-medium">{product.weight}</p>
-                  </div>
-                  <span className="text-lg font-bold text-[#2C5E3B]">{product.price} UGX</span>
-                </div>
-                <p className="mt-4 text-sm text-[#5C4D3C] leading-relaxed">
-                  {product.description}
-                </p>
-                <div className="mt-6">
-                  <a 
-                    href={`https://wa.me/256704349251?text=Hello,%20I%20would%20like%20to%20order%20${encodeURIComponent(product.name)}`} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="w-full bg-[#FDFBF7] text-[#2C5E3B] border border-[#2C5E3B] py-2.5 rounded-full font-medium hover:bg-[#2C5E3B] hover:text-white transition flex items-center justify-center space-x-2"
-                  >
-                    <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.480 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.301-.15-.178-.225-.751-.525-.15-.075-.824-.407-.975-.458-.15-.052-.26-.075-.371.075-.111.15-.429.525-.525.637-.096.112-.193.127-.494-.022-.301-.15-1.272-.469-2.419-1.493-.896-.796-1.5-.178-1.78-.178-.282 0-.429-.127-.525-.022-.096-.112-.429-.525-.525-.637-.096-.112-.193-.127-.494-.022" />
-                    </svg>
-                    <span>Order on WhatsApp</span>
-                  </a>
-                </div>
-              </div>
             </div>
-          ))}
+
+            {/* ── PRODUCT GRID ── */}
+            <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "72px 32px 120px" }}>
+                <div className="products-grid">
+                    {products.map((product, index) => (
+                        <div
+                            key={index}
+                            className="product-card fade-up"
+                            style={{ animationDelay: `${index * 0.07}s` }}
+                        >
+                            {/* Image */}
+                            <div style={{ position: "relative", height: "260px", overflow: "hidden", flexShrink: 0 }}>
+                                <Image
+                                    src={product.image}
+                                    alt={product.name}
+                                    fill
+                                    className="card-img"
+                                    style={{ objectFit: "cover" }}
+                                />
+                                {/* Dark overlay at bottom for legibility */}
+                                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(14,26,15,0.7) 0%, transparent 50%)" }} />
+
+                                {/* Category pill */}
+                                <div style={{ position: "absolute", top: "16px", left: "16px", background: "rgba(14,26,15,0.75)", backdropFilter: "blur(6px)", border: "1px solid rgba(240,235,224,0.12)", padding: "5px 12px", borderRadius: "2px" }}>
+                                    <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "10px", color: "var(--muted)", letterSpacing: "0.14em", textTransform: "uppercase" }}>{product.category}</span>
+                                </div>
+
+                                {/* Tag badge */}
+                                {product.tag && (
+                                    <div style={{ position: "absolute", top: "16px", right: "16px", background: "var(--gold)", padding: "5px 12px", borderRadius: "2px" }}>
+                                        <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "10px", color: "var(--green-deep)", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 500 }}>{product.tag}</span>
+                                    </div>
+                                )}
+
+                                {/* Weight pill at bottom */}
+                                <div style={{ position: "absolute", bottom: "16px", right: "16px" }}>
+                                    <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "12px", color: "var(--sand)", letterSpacing: "0.06em" }}>{product.weight}</span>
+                                </div>
+                            </div>
+
+                            {/* Content */}
+                            <div style={{ padding: "28px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>
+                                {/* Name + price */}
+                                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px" }}>
+                                    <h3
+                                        style={{
+                                            fontFamily: "var(--font-dm-serif), Georgia, serif",
+                                            fontSize: "20px",
+                                            fontWeight: 400,
+                                            color: "var(--cream)",
+                                            lineHeight: 1.25,
+                                            flex: 1,
+                                        }}
+                                    >
+                                        {product.name}
+                                    </h3>
+                                    <div style={{ flexShrink: 0, textAlign: "right" }}>
+                                        <p
+                                            style={{
+                                                fontFamily: "var(--font-dm-serif), Georgia, serif",
+                                                fontSize: "22px",
+                                                fontStyle: "italic",
+                                                color: "var(--gold-light)",
+                                                lineHeight: 1,
+                                            }}
+                                        >
+                                            {product.price}
+                                        </p>
+                                        <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "10px", color: "var(--muted)", letterSpacing: "0.1em", marginTop: "2px" }}>UGX</p>
+                                    </div>
+                                </div>
+
+                                {/* Divider */}
+                                <div style={{ width: "32px", height: "1px", background: "var(--gold)", opacity: 0.4, margin: "16px 0" }} />
+
+                                {/* Description */}
+                                <p
+                                    style={{
+                                        fontFamily: "var(--font-dm-sans), sans-serif",
+                                        fontSize: "13px",
+                                        lineHeight: 1.85,
+                                        color: "var(--muted)",
+                                        fontWeight: 300,
+                                        flex: 1,
+                                    }}
+                                >
+                                    {product.description}
+                                </p>
+
+                                {/* CTA */}
+                                <div style={{ marginTop: "24px" }}>
+                                    <a
+                                        href={`https://wa.me/256704349251?text=Hello,%20I%20would%20like%20to%20order%20${encodeURIComponent(product.name)}%20(${encodeURIComponent(product.weight)})`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="order-btn"
+                                    >
+                                        <WAIcon />
+                                        Order on WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                {/* ── BOTTOM CTA ── */}
+                <div
+                    style={{
+                        marginTop: "96px",
+                        padding: "56px 48px",
+                        border: "1px solid rgba(200,148,58,0.2)",
+                        borderRadius: "2px",
+                        background: "rgba(200,148,58,0.04)",
+                        display: "grid",
+                        gridTemplateColumns: "1fr auto",
+                        gap: "32px",
+                        alignItems: "center",
+                    }}
+                >
+                    <div>
+                        <p
+                            style={{
+                                fontFamily: "var(--font-dm-serif), Georgia, serif",
+                                fontSize: "clamp(22px, 3vw, 32px)",
+                                fontWeight: 400,
+                                color: "var(--cream)",
+                                lineHeight: 1.3,
+                            }}
+                        >
+                            Can't find what you're looking for?<br />
+                            <em style={{ color: "var(--gold-light)" }}>We may have it in stock.</em>
+                        </p>
+                        <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "14px", color: "var(--muted)", marginTop: "12px", fontWeight: 300 }}>
+                            Message us directly — we source a wider range than what's listed here.
+                        </p>
+                    </div>
+                    <a
+                        href="https://wa.me/256704349251?text=Hello,%20I%20have%20a%20custom%20enquiry"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "8px",
+                            background: "var(--gold)",
+                            color: "var(--green-deep)",
+                            padding: "14px 28px",
+                            borderRadius: "2px",
+                            fontFamily: "var(--font-dm-sans), sans-serif",
+                            fontSize: "12px",
+                            fontWeight: 500,
+                            letterSpacing: "0.12em",
+                            textTransform: "uppercase",
+                            textDecoration: "none",
+                            whiteSpace: "nowrap",
+                            transition: "background 0.25s",
+                            flexShrink: 0,
+                        }}
+                    >
+                        <WAIcon />
+                        Chat with Us
+                    </a>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  );
+    );
 }
