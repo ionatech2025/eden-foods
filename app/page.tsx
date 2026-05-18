@@ -428,23 +428,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
-      <footer style={{ background: 'var(--green-mid)', borderTop: '1px solid rgba(240,235,224,0.06)', padding: '48px 32px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '24px' }}>
-          <div>
-            <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', letterSpacing: '0.04em' }}>
-              Elgon<span style={{ color: 'var(--gold)' }}>Root</span>
-            </p>
-            <p className="sans" style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '6px', fontWeight: 300 }}>Natural Agricultural Products · Wandegeya, Kampala</p>
-          </div>
-          <div className="sans" style={{ display: 'flex', gap: '32px', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-            <a href="#about" style={{ color: 'var(--muted)', textDecoration: 'none' }}>About</a>
-            <a href="/products" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Products</a>
-            <a href="#contact" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Contact</a>
-          </div>
-          <p className="sans" style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 300 }}>© 2025 ElgonRoot. All rights reserved.</p>
-        </div>
-      </footer>
     </div>
   );
 }
