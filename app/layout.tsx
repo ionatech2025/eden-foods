@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import Image from "next/image";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -30,6 +31,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${dmSans.variable} ${dmSerif.variable} h-full`}
+      suppressHydrationWarning
     >
       <body
         className="min-h-full flex flex-col antialiased"
@@ -136,6 +138,9 @@ export default function RootLayout({
           <a
             href="/"
             style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
               fontFamily: "var(--font-dm-serif), Georgia, serif",
               fontSize: "22px",
               letterSpacing: "0.04em",
@@ -144,8 +149,10 @@ export default function RootLayout({
               flexShrink: 0,
             }}
           >
-            Gidongo
-            <span style={{ color: "var(--gold)" }}>.</span>
+            <Image src="/logo.png" alt="Gidongo Logo" width={32} height={32} />
+            <span>
+              Gidongo<span style={{ color: "var(--gold)" }}>.</span>
+            </span>
           </a>
 
           {/* Desktop links */}
@@ -248,16 +255,22 @@ export default function RootLayout({
           >
             {/* Brand */}
             <div>
-              <p
+              <div
                 style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
                   fontFamily: "var(--font-dm-serif), Georgia, serif",
                   fontSize: "20px",
                   letterSpacing: "0.04em",
                   color: "var(--cream)",
                 }}
               >
-                Gidongo<span style={{ color: "var(--gold)" }}>.</span>
-              </p>
+                <Image src="/logo.png" alt="Gidongo Logo" width={24} height={24} />
+                <span>
+                  Gidongo<span style={{ color: "var(--gold)" }}>.</span>
+                </span>
+              </div>
               <p
                 style={{
                   fontFamily: "var(--font-dm-sans), sans-serif",

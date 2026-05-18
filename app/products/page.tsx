@@ -1,27 +1,26 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 const products = [
     {
         name: "Activated Charcoal Powder",
         weight: "400g",
         price: "10,000",
-        category: "Detox & Digestive",
+        category: "Detox & Digestive Health",
         tag: "Bestseller",
-        description:
-            "100% natural activated charcoal powder from coconut shell. Traditionally used for occasional bloating and digestive discomfort.",
-        image:
-            "https://images.openai.com/static-rsc-4/ZhkEzS6wgkblhmfa6RQwNaWsANN_EsD0zREtmcAjMg9r2ImGKAwui8C7Fu-JZ4fru_84aWaZZZ9jS6Csc0wDaku9hs6b21F0R1DCT35nUt1rQS9x8N03XZQJgs7mYfxr5Iof6HEQkVNM3IdXk9Wgwjshj57sq_KQLG8yAwbv2jod7If8m7SqO41dg9cxIhBP?purpose=fullsize",
+        description: "100% natural activated charcoal powder from coconut shell. Traditionally used for occasional bloating and digestive discomfort.",
+        image: "/charcoal_powder.png",
     },
     {
         name: "Moringa Powder",
         weight: "250g",
         price: "10,000",
-        category: "Detox & Digestive",
+        category: "Detox & Digestive Health",
         tag: null,
-        description:
-            "Pure moringa powder packed with nutrients and antioxidants. Great for boosting immunity and energy.",
-        image:
-            "https://images.openai.com/static-rsc-4/El376L_Fbnx9_q9xJMsffYBH-otzLtsYR81VdNR9E7F4MHu-_m-XZLm9cA082QyVTxRrbiUbtzRfd99TYdvkj7m-FwhYc3Nb0wBMfEWyeFPYVDyctVP-cYJxitlT6p6hNc5xwz8ObsigfxUSRo9RLzpbjie_TbsqVglJmp_hDXWXw_2LDbMQNpzDQCc6Bu2o?purpose=fullsize",
+        description: "Pure moringa powder packed with nutrients and antioxidants. Great for boosting immunity and energy.",
+        image: "/moringa_powder.png",
     },
     {
         name: "Turmeric Powder",
@@ -29,10 +28,8 @@ const products = [
         price: "5,000",
         category: "Herbal Wellness",
         tag: null,
-        description:
-            "High-quality turmeric powder with active curcumin. Known for its anti-inflammatory properties.",
-        image:
-            "https://images.openai.com/static-rsc-4/DIrz9wfl3MZztLncPiatbxM4DPz_K2KYjg2Zbh0qVvIKsEtC1eJ8CUCmTgTjAChM4jtPGdb9WSg2vu7l1CyCCj8exq8aUZ6hdJ8LaODhNtCexlxiaKu7o8s8i7lLSoCLDSQoKuEBeeenc9Bsl6AZ5Pbfsbrcf2Te7HPycu4FxV69x6xStV5bBg4311cZm1my?purpose=fullsize",
+        description: "High-quality turmeric powder with active curcumin. Known for its anti-inflammatory properties.",
+        image: "/turmeric_powder.png",
     },
     {
         name: "Ginger Powder",
@@ -40,36 +37,66 @@ const products = [
         price: "5,000",
         category: "Herbal Wellness",
         tag: null,
-        description:
-            "Spicy and aromatic ginger powder. Perfect for tea, cooking, and digestive support.",
-        image:
-            "https://images.openai.com/static-rsc-4/pOldHgFxAqaVxF_YsCCWS2aZTGdhA2FAXrK7fcwW3aPEH67jPjfQ_laYg8H7Mt2mwyP7_K6A4THYq_vgF7Fu9acVNK4FC9yvjjS_hy51ulyQQf-ELx544DPrYW5iUsU7ioAB_V14uL7fXmYgKkL0-CUZRB1an6jDKOnJxJZIgbJ_kRVRiF-R9T4ZZ2qHY_Ka?purpose=fullsize",
+        description: "Spicy and aromatic ginger powder. Perfect for tea, cooking, and digestive support.",
+        image: "/ginger_powder.png",
     },
     {
         name: "Sunflower Oil",
         weight: "1L",
         price: "10,000",
-        category: "Oils & Butters",
+        category: "Natural Oils & Butters",
         tag: null,
-        description:
-            "Cold-pressed sunflower oil, pure and unrefined. Ideal for healthy cooking.",
-        image:
-            "https://images.openai.com/static-rsc-4/YTcZOif9TiydQ6SU_njnFUVtDgXdKFlqMjVTWTqHWw2EJNlfoYS54VlgwKBKW5dQ4YYoFxHXRJlPFqOpyKuBv-KT6y_LWOvb_tWRH5VtcyIhOzzbLClIlUsmW8RoD8-YdHWrgDRdk_gi4yCPPZq1AoE98Ced_iy0H71fK8XUu3fGnCWEAMrTfA0Ofg06Gyh2?purpose=fullsize",
+        description: "Cold-pressed sunflower oil, pure and unrefined. Ideal for healthy cooking.",
+        image: "/sunflower_oil.png",
     },
     {
         name: "Castor Oil",
         weight: "1L",
         price: "40,000",
-        category: "Oils & Butters",
+        category: "Natural Oils & Butters",
         tag: "Premium",
-        description:
-            "Pure castor oil for hair and skin care. Rich in fatty acids and nutrients.",
-        image:
-            "https://images.openai.com/static-rsc-4/2O4dhInf71R_733RAibSXB-HFxx-uePtnqRq3gddZUbJlFnzJU3GdkyNqkzCQ313Pffkn39XuFuN9xUXtEt4X1y3T2Um7maiKhxdSiwsFHcBVgnAoGGvHJs4LQcz6KGJZloFf0n8xsmn_e1l7O1CRdpZPFieksDUJFonm8w-kbHSDCOWLWITXGBW-vSsBVBl?purpose=fullsize",
+        description: "Pure castor oil for hair and skin care. Rich in fatty acids and nutrients.",
+        image: "/castor_oil.png",
+    },
+    {
+        name: "Whole Wheat Flour",
+        weight: "1kg",
+        price: "4,500",
+        category: "Food Products",
+        tag: null,
+        description: "Pure whole wheat flour, rich in fiber and nutrients. Perfect for baking and cooking.",
+        image: "/wheat_flour.png",
+    },
+    {
+        name: "Brown Sugar",
+        weight: "1kg",
+        price: "10,000",
+        category: "Food Products",
+        tag: null,
+        description: "Natural brown sugar, unrefined to preserve its natural molasses and flavor.",
+        image: "/brown_sugar.png",
+    },
+    {
+        name: "Wheat Bran",
+        weight: "1kg",
+        price: "4,000",
+        category: "Food Products",
+        tag: null,
+        description: "Wheat bran rich in dietary fiber. Great for digestive health and adding to cereals.",
+        image: "/wheat_bran.png",
+    },
+    {
+        name: "Wheat Germ",
+        weight: "1kg",
+        price: "4,000",
+        category: "Food Products",
+        tag: null,
+        description: "Nutrient-dense wheat germ. Excellent source of vitamins, minerals, and healthy fats.",
+        image: "/wheat_germ.png",
     },
 ];
 
-const categories = ["All", "Detox & Digestive", "Herbal Wellness", "Oils & Butters"];
+const categories = ["All", "Detox & Digestive Health", "Herbal Wellness", "Natural Oils & Butters", "Food Products"];
 
 const WAIcon = () => (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -78,6 +105,12 @@ const WAIcon = () => (
 );
 
 export default function ProductsPage() {
+    const [selectedCategory, setSelectedCategory] = useState("All");
+
+    const filteredProducts = selectedCategory === "All"
+        ? products
+        : products.filter(p => p.category === selectedCategory);
+
     return (
         <div style={{ background: "var(--green-deep)", minHeight: "100vh" }}>
             <style>{`
@@ -213,7 +246,7 @@ export default function ProductsPage() {
                         </div>
                         <div style={{ textAlign: "right", paddingBottom: "8px" }}>
                             <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "13px", color: "var(--muted)", fontWeight: 300 }}>
-                                {products.length} products · Wandegeya Market
+                                {filteredProducts.length} products · Wandegeya Market
                             </p>
                             <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "13px", color: "var(--sand)", marginTop: "4px", fontWeight: 300 }}>
                                 Zero additives, pure from source
@@ -224,7 +257,11 @@ export default function ProductsPage() {
                     {/* Category filters */}
                     <div style={{ display: "flex", gap: "10px", marginTop: "48px", flexWrap: "wrap" }}>
                         {categories.map((cat) => (
-                            <button key={cat} className={`filter-btn${cat === "All" ? " active" : ""}`}>
+                            <button
+                                key={cat}
+                                className={`filter-btn${cat === selectedCategory ? " active" : ""}`}
+                                onClick={() => setSelectedCategory(cat)}
+                            >
                                 {cat}
                             </button>
                         ))}
@@ -235,7 +272,7 @@ export default function ProductsPage() {
             {/* ── PRODUCT GRID ── */}
             <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "72px 32px 120px" }}>
                 <div className="products-grid">
-                    {products.map((product, index) => (
+                    {filteredProducts.map((product, index) => (
                         <div
                             key={index}
                             className="product-card fade-up"
