@@ -242,7 +242,7 @@ export default function Home() {
 
         {/* Scroll hint */}
         <div className="sans" style={{ position: 'absolute', bottom: '32px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', color: 'var(--muted)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', zIndex: 2 }}>
-          <span>Scroll</span>
+
           <div style={{ width: '1px', height: '32px', background: 'linear-gradient(to bottom, var(--muted), transparent)', animation: 'revealUp 1.5s ease infinite' }} />
         </div>
       </section>

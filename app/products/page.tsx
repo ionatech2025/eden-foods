@@ -10,7 +10,7 @@ const products = [
         price: "10,000",
         category: "Detox & Digestive Health",
         tag: "Bestseller",
-        description: "100% natural activated charcoal powder from coconut shell. Traditionally used for occasional bloating and digestive discomfort.",
+        description: "100% natural activated charcoal powder from eucalyptus tree. Traditionally used for occasional bloating and digestive discomfort.",
         image: "/charcoal_powder.png",
     },
     {
